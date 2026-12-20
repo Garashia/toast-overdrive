@@ -9,7 +9,7 @@
 <aside><h2>モーションプレビュー</h2><div><div class="mini"><canvas id="preview"></canvas></div><div class="row"><label>速度 FPS</label><input id="rate" type="number" value="12" min="1" max="60"></div><div class="row"><label>反復再生</label><input id="loop" type="checkbox" checked></div><div class="playbar"><button id="prev" title="前のコマ">◀</button><button id="play" class="active">▶ 再生</button><button id="next" title="次のコマ">▶</button></div></div><div><h3>フレーム設定</h3><div class="row"><label>保持時間 (ms)</label><input id="duration" type="number" min="16" max="2000" step="5" value="85"></div><div class="row"><label>ONION 透明度</label><input type="range" id="alpha" min="10" max="70" value="30"></div><p class="meta">前後のフレームを重ねて輪郭や重心の揺れを確認。編集は端末内で完結し、PNGまたはJSONで保存できます。「ゲームで試す」はこのブラウザだけに作品を適用します。</p><button id="restore">アオ原画を読み直す</button> <button id="loadcustom">適用中を開く</button> <button id="resetgame">ゲームを原画に戻す</button></div></aside>
 </section>
 <section class="timeline"><div class="timeline-head"><div><h2 style="margin-bottom:7px">タイムライン</h2><div class="tabs" id="clips"></div></div><div class="actions"><button id="addframe">＋ 空コマ</button><button id="duplicate">複製</button><button id="moveleft">←</button><button id="moveright">→</button><button id="delete">削除</button></div></div><div class="frames" id="frames"></div></section><div class="status" id="status" role="status">原画読み込み中...</div></main>
-<script src="aoi-atlas.js"></script>
+<script src="aoi-atlas-r04.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),edit=$('edit'),preview=$('preview'),ec=edit.getContext('2d'),pc=preview.getContext('2d');
