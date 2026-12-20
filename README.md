@@ -22,3 +22,8 @@ Canvas 2Dで全ドット画とゲームシミュレーションを生成。Three
 ## Development
 ブラウザで index.html を開く。GitHub Pages: main / (root)。
 `node smoke.cjs` でUIを模した基本ロジックテストを実行。
+
+### Character art v2
+Aoi's original 100×112 pixel sprite frames use integer scanline fills, selective colored outlines, clustered shadows and highlights, six articulated run frames, and dedicated jump, dash and slide poses. The scene now renders at 1280×720 internally (world coordinates remain 640×360), preserving the finer character pixels without changing physics.
+
+Art technique references: [Derek Yu — Pixel Art Tutorial](https://www.derekyu.com/makegames/pixelart.html), [Saultoons — Pixel Art Character Design](https://www.youtube.com/watch?v=vXm5VjZA4Ys), [WayForward — River City Girls](https://wayforward.com/games/river-city-girls/), [Nintendo — Muramasa: The Demon Blade](https://www.nintendo.com/en-gb/Games/Wii/Muramasa-The-Demon-Blade-282134.html). No existing game assets were reused.
