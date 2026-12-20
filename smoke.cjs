@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const src=fs.readFileSync(__dirname+'/index.html','utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
 const noop=()=>{}; const context=new Proxy({}, {get:(_,k)=>k==='createLinearGradient'||k==='createRadialGradient'?()=>({addColorStop:noop}):noop,set:()=>true});
 const elems=new Map();function element(id){if(!elems.has(id))elems.set(id,{textContent:'',innerHTML:'',style:{},classList:{add:noop,remove:noop},addEventListener:noop,getContext:()=>context});return elems.get(id)}
-const sandbox={document:{createElement:()=>({getContext:()=>context}),getElementById:element,addEventListener:noop,querySelectorAll:()=>[]},window:{},localStorage:{getItem:()=>null,setItem:noop},performance:{now:()=>0},requestAnimationFrame:noop,addEventListener:noop,console,Math};
+const sandbox={Image:class{},document:{createElement:()=>({getContext:()=>context}),getElementById:element,addEventListener:noop,querySelectorAll:()=>[]},window:{},localStorage:{getItem:()=>null,setItem:noop},performance:{now:()=>0},requestAnimationFrame:noop,addEventListener:noop,console,Math};
 vm.createContext(sandbox);vm.runInContext(src,sandbox);
 const run=s=>vm.runInContext(s,sandbox);
 run('draw(0,.016);start();draw(1,.016);jump();tick(.016);draw(1,.016)');assert(run('p.y<G&&p.jumps===1'));run('jump()');assert.equal(run('p.jumps'),2);run('action("dash")');assert(run('p.dash>0&&charge<1'));run('pause()');assert.equal(run('state'),'pause');run('pause()');assert.equal(run('state'),'run');
