@@ -27,3 +27,16 @@ Canvas 2Dで全ドット画とゲームシミュレーションを生成。Three
 Aoi's original 100×112 pixel sprite frames use integer scanline fills, selective colored outlines, clustered shadows and highlights, six articulated run frames, and dedicated jump, dash and slide poses. The scene now renders at 1280×720 internally (world coordinates remain 640×360), preserving the finer character pixels without changing physics.
 
 Art technique references: [Derek Yu — Pixel Art Tutorial](https://www.derekyu.com/makegames/pixelart.html), [Saultoons — Pixel Art Character Design](https://www.youtube.com/watch?v=vXm5VjZA4Ys), [WayForward — River City Girls](https://wayforward.com/games/river-city-girls/), [Nintendo — Muramasa: The Demon Blade](https://www.nintendo.com/en-gb/Games/Wii/Muramasa-The-Demon-Blade-282134.html). No existing game assets were reused.
+
+### Character redesign v3 and Pixel Motion Studio
+
+Aoi has been redesigned from scratch: copper windswept hair, ivory cropped flight jacket, plum top, navy cargo shorts, indigo ribbon and cinema-film canister. An original AI-assisted anime-style animation sheet was split into 16 transparent, pixel-scaled frames and palette-quantized; common ground/waist anchors preserve motion consistency. Eight running frames use timed playback; four jump, two slide and two dash frames respond to gameplay state. The slide clearance was adjusted to match the revised silhouette.
+
+[Pixel Motion Studio](https://garashia.github.io/toast-overdrive/studio.html) edits the same source atlas with pen, eraser, eyedropper, fill, line, rectangle, brush size, mirror, onion skin, timeline, per-frame milliseconds, undo/redo, animation playback, PNG atlas and JSON project export/import. "ゲームで試す" stores the custom atlas only in that browser; "ゲームを原画に戻す" removes the local override. It does not push user modifications to GitHub.
+
+Art research:
+- [Unreal Engine: Guilty Gear -Strive- art direction](https://www.unrealengine.com/developer-interviews/how-guilty-gear--strive--hits-an-ultra-combo-with-groundbreaking-visuals-and-gameplay?lang=ja)
+- [CGWORLD: Arc System Works' animation-oriented shape and camera approach](https://cgworld.jp/special-feature/202508-asw.html)
+- [Saultoons: pixel art animation key poses and secondary motion](https://www.youtube.com/watch?v=iWvfaiiVuDI)
+
+The design and art are original, not a copy of existing game characters or sprite sheets.
