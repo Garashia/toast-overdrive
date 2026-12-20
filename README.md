@@ -40,3 +40,9 @@ Art research:
 - [Saultoons: pixel art animation key poses and secondary motion](https://www.youtube.com/watch?v=iWvfaiiVuDI)
 
 The design and art are original, not a copy of existing game characters or sprite sheets.
+
+## 制作について / AI-generated project
+
+本プロジェクトは、Garashia の指示に基づき、ChatGPT（OpenAI）が生成・実装しました。
+
+This project was generated and developed by ChatGPT (OpenAI) following Garashia's directions.
