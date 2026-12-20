@@ -113,11 +113,15 @@ function sideTraffic(d){
  // Vehicles live on a separate, non-colliding background street.
  const roadY=265,travel=d*1.7+elapsed*(chapter===1?100:76),span=680;
  if(chapter===1)return; // The moving train already fills this role on the elevated line.
+ // Muted rear traffic lane with a slower road texture than its moving vehicles.
+ g.save();g.globalAlpha=.78;rect(0,241,W,29,'#36334e');rect(0,240,W,2,'#66566a');rect(0,269,W,3,'#201f39');
+ for(let i=Math.floor(d*1.7/41)-1;i<Math.floor(d*1.7/41)+18;i++){let x=i*41-d*1.7;rect(x,250,16,1,'#c8aa9380');rect(x+10,266,15,1,'#a99ab168')}
+ g.restore();
  for(let j=0;j<2;j++){
   const x=wrap(j*span/2-travel,span+120)-80,y=roadY-j%2*19;
   const c=chapter===0?'#a5717a':chapter===2?'#b88b5b':'#a97d9f';
   g.save();g.globalAlpha=.83;
-  rect(x,y-13,53,11,c);rect(x+8,y-22,24,10,c);
+  ellipse(x+26,y+1,26,2,'#1e233d88');rect(x,y-13,53,11,c);rect(x+8,y-22,24,10,c);
   rect(x+10,y-20,9,5,'#56566f');rect(x+21,y-20,9,5,'#666079');
   if(chapter===2){rect(x+31,y-15,21,5,'#7b6771');rect(x+47,y-30,4,16,'#c0a687');rect(x+47,y-29,15,3,'#a68f7e')}
   else if(chapter===0){rect(x+31,y-19,19,6,'#dbaf99');rect(x+34,y-17,12,2,'#b76d77')}
